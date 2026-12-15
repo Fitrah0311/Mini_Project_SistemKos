@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Kamar{% endblock %}
+{% block content %}
+<div class="head"><h1>Kamar</h1>
+  {% if role == 'admin' %}<a class="btn" href="{{ url_for('kamar_form') }}">Tambah kamar</a>{% endif %}</div>
+<table>
+  <thead><tr><th>Nomor</th><th>Tipe</th><th>Harga/bulan</th><th>Fasilitas</th><th>Status</th>{% if role == 'admin' %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.nomor }}</td><td>{{ r.tipe }}</td><td>{{ r.harga|rp }}</td><td>{{ r.fasilitas }}</td>
+      <td>{% if r.nama %}Dihuni {{ r.nama }}{% else %}Kosong{% endif %}</td>
+      {% if role == 'admin' %}<td class="row-actions">
+        <a href="{{ url_for('kamar_form', kid=r.id) }}">Ubah</a>
+        <form method="post" action="{{ url_for('kamar_hapus', kid=r.id) }}" data-confirm="Hapus kamar {{ r.nomor }}?">
+          <input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="linkbtn danger">Hapus</button></form>
+      </td>{% endif %}</tr>
+  {% else %}
+    <tr><td colspan="6" class="muted">Belum ada kamar.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Denah kamar</h1>
+<p class="summary">
+  <span><b>{{ stats.terisi }}</b> dari {{ stats.kamar }} kamar terisi</span>
+  <span><b>{{ stats.kamar - stats.terisi }}</b> kamar kosong</span>
+  <span>Pemasukan bulan {{ bulan }}: <b>{{ stats.pemasukan|rp }}</b></span>
+</p>
+<div class="plan">
+  {% for r in rooms %}
+  <div class="room {{ 'filled' if r.nama else 'empty' }}">
+    <span class="no">{{ r.nomor }}</span>
+    <span class="occ">{{ r.nama or 'Kosong' }}</span>
+    <span class="meta">{{ r.tipe }}</span>
+    <span class="meta">{{ r.harga|rp }}/bulan</span>
+  </div>
+  {% else %}
+  <p class="muted">Belum ada kamar. {% if role == 'admin' %}<a href="{{ url_for('kamar_form') }}">Tambah kamar pertama</a>.{% endif %}</p>
+  {% endfor %}
+</div>
+
+<h2>Pembayaran terbaru</h2>
+<table>
+  <thead><tr><th>Penghuni</th><th>Bulan</th><th>Jumlah</th><th>Tanggal bayar</th></tr></thead>
+  <tbody>
+  {% for p in recent %}
+    <tr><td>{{ p.nama }}</td><td>{{ p.bulan }}</td><td>{{ p.jumlah|rp }}</td><td>{{ p.tgl_bayar }}</td></tr>
+  {% else %}
+    <tr><td colspan="4" class="muted">Belum ada pembayaran tercatat.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Pembayaran{% endblock %}
+{% block content %}
+<div class="head"><h1>Pembayaran</h1>
+  {% if role == 'admin' %}<a class="btn" href="{{ url_for('pembayaran_tambah') }}">Catat pembayaran</a>{% endif %}</div>
+<table>
+  <thead><tr><th>Penghuni</th><th>Kamar</th><th>Bulan</th><th>Jumlah</th><th>Tanggal bayar</th>{% if role == 'admin' %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.nama }}</td><td>{{ r.nomor or '-' }}</td><td>{{ r.bulan }}</td><td>{{ r.jumlah|rp }}</td><td>{{ r.tgl_bayar }}</td>
+      {% if role == 'admin' %}<td class="row-actions">
+        <form method="post" action="{{ url_for('pembayaran_hapus', bid=r.id) }}" data-confirm="Hapus catatan pembayaran ini?">
+          <input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="linkbtn danger">Hapus</button></form>
+      </td>{% endif %}</tr>
+  {% else %}
+    <tr><td colspan="6" class="muted">Belum ada pembayaran tercatat.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

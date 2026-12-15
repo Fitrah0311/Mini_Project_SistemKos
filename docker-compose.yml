@@ -1,0 +1,21 @@
+# Alternatif lebih ringkas dari docker run:  docker compose up -d --build
+services:
+  kos:
+    build: .
+    image: sistem-kos
+    container_name: sistem-kos
+    env_file: .env                # secret dibaca saat runtime, tidak masuk image
+    ports:
+      - "127.0.0.1:5000:5000"     # hanya bisa diakses dari komputer sendiri
+    volumes:
+      - kos-data:/data
+    read_only: true               # filesystem container read-only
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL                       # buang semua Linux capability
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+volumes:
+  kos-data:

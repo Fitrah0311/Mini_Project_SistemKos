@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Panel admin</h1>
+<h2>Akun pengguna</h2>
+<table>
+  <thead><tr><th>Username</th><th>Role</th></tr></thead>
+  <tbody>{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.role }}</td></tr>{% endfor %}</tbody>
+</table>
+<h2>Audit log (50 terbaru)</h2>
+<table>
+  <thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Detail</th><th>IP</th></tr></thead>
+  <tbody>{% for l in logs %}
+    <tr><td>{{ l.ts }}</td><td>{{ l.username or '-' }}</td><td>{{ l.action }}</td><td>{{ l.detail }}</td><td>{{ l.ip }}</td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}

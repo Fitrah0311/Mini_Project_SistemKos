@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Penghuni{% endblock %}
+{% block content %}
+<div class="head"><h1>Penghuni</h1>
+  {% if role == 'admin' %}<a class="btn" href="{{ url_for('penghuni_form') }}">Tambah penghuni</a>{% endif %}</div>
+<table>
+  <thead><tr><th>Nama</th><th>No. HP</th><th>Kamar</th><th>Masuk</th>{% if role == 'admin' %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.nama }}</td><td>{{ r.no_hp }}</td><td>{{ r.nomor or '-' }}</td><td>{{ r.tgl_masuk }}</td>
+      {% if role == 'admin' %}<td class="row-actions">
+        <a href="{{ url_for('penghuni_form', pid=r.id) }}">Ubah</a>
+        <form method="post" action="{{ url_for('penghuni_hapus', pid=r.id) }}" data-confirm="Hapus penghuni {{ r.nama }} beserta riwayat pembayarannya?">
+          <input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="linkbtn danger">Hapus</button></form>
+      </td>{% endif %}</tr>
+  {% else %}
+    <tr><td colspan="5" class="muted">Belum ada penghuni.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

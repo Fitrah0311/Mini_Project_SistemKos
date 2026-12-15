@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.db
+venv/
+.venv/
+.vscode/
+screenshots/
+test_security.py
+README.md
